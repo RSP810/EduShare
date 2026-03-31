@@ -1,0 +1,54 @@
+<!-- ============================================================
+     resources.html — Resource listing page
+     Copilot helped with the search bar + Bootstrap cards.
+     ============================================================ -->
+{% extends 'base.html' %}
+
+{% block title %}Resources - EduShare{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <h2 class="mb-0">Available Resources</h2>
+
+    <!-- Search / Filter Form -->
+    <form method="GET" action="{{ url_for('resources') }}" class="d-flex" style="max-width: 400px; width: 100%;">
+        <input type="text" name="subject" class="form-control me-2"
+               placeholder="Search by subject"
+               value="{{ search_subject if search_subject else '' }}">
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+
+{% if resources %}
+    <div class="row">
+        {% for resource in resources %}
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100 shadow-sm border-0 resource-card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ resource.title }}</h5>
+
+                        <p class="card-text mb-2">
+                            <span class="badge bg-secondary">{{ resource.subject }}</span>
+                        </p>
+
+                        <!-- Resource description shown here -->
+                        <p class="card-text text-muted">
+                            {{ resource.description }}
+                        </p>
+                    </div>
+
+                    <div class="card-footer bg-white border-0">
+                        <a href="{{ url_for('download_file', filename=resource.filename) }}" class="btn btn-success w-100">
+                            Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">
+        No resources found{% if search_subject %} for subject "{{ search_subject }}"{% endif %}.
+    </div>
+{% endif %}
+{% endblock %}

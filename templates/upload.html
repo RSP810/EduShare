@@ -1,0 +1,50 @@
+<!-- ============================================================
+     upload.html — Upload form page
+     Copilot added form grouping and validation-friendly layout.
+     ============================================================ -->
+{% extends 'base.html' %}
+
+{% block title %}Upload Resource - EduShare{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h2 class="mb-4 text-center">Upload Resource</h2>
+
+                <form method="POST" enctype="multipart/form-data">
+                    <!-- Title -->
+                    <div class="mb-3">
+                        <label class="form-label">Title</label>
+                        <input type="text" name="title" class="form-control" placeholder="Enter note title" required>
+                    </div>
+
+                    <!-- Subject -->
+                    <div class="mb-3">
+                        <label class="form-label">Subject</label>
+                        <input type="text" name="subject" class="form-control" placeholder="e.g. DBMS, OS, CN" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" class="form-control" rows="4"
+                                  placeholder="Write a short description about this resource..." required></textarea>
+                    </div>
+
+                    <!-- File Upload -->
+                    <div class="mb-3">
+                        <label class="form-label">Upload File</label>
+                        <input type="file" name="file" class="form-control" required>
+                        <small class="text-muted">Allowed: PDF, DOC, DOCX, PPT, PPTX, TXT</small>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-primary w-100">Upload Resource</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
